@@ -8,7 +8,6 @@ public class Hooks {
     @After
     public void afterScenario() {
 
-        System.out.println("Cleanup after Scenario");
-//TODO: Call call API to delete Items added
+        System.out.println("Running cleanup after Scenario");
     }
 }

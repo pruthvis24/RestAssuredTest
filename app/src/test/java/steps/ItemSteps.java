@@ -160,4 +160,13 @@ public class ItemSteps {
                 .then()
                 .statusCode(404);
     }
+
+    @Given("an item id {string} does not exist")
+    public void ensureItemIdDoesNotExist(String id) {
+        TestContext.itemId = id;
+        TestContext.response = client.deleteItem(id);
+        // verify id is either deleted or does not exist
+        TestContext.response.then().statusCode(anyOf(equalTo(200), equalTo(404)));
+    }
+
 }

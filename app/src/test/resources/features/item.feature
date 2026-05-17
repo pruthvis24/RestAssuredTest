@@ -34,3 +34,10 @@ Feature: Item Management API
     Given create an item
     When the request to retrieve the item is made without authentication
     Then a 403 response code is returned
+
+
+  Scenario: Retrieving a non-existent item returns not found
+    Given an item id "non-existent-id" does not exist
+    When the request to retrieve the item is made
+    Then a 404 response code is returned
+
