@@ -92,6 +92,7 @@ public class ItemSteps {
 
         TestContext.response =
                 client.getItem(TestContext.itemId);
+        TestContext.response.prettyPrint();
     }
 
     @When("the request to retrieve the item is made without authentication")
@@ -123,6 +124,7 @@ public class ItemSteps {
 
         TestContext.response =
                 client.getAllItemsFromCollection();
+        TestContext.response.prettyPrint();
     }
 
     @Then("multiple items are returned")
